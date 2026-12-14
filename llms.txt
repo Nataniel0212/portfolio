@@ -1,0 +1,27 @@
+# Nataniel Ataseven
+
+> Developer and data scientist based in Sweden. I build websites, apps and research tools. This site is my portfolio, with one page per project.
+
+- Contact: nataniel.ata7@hotmail.se
+- GitHub: https://github.com/Nataniel0212
+- LinkedIn: https://linkedin.com/in/nataniel-ataseven
+
+## Websites
+- [STANEK](https://natanielataseven.github.io/case-stanek.html): Online store. An online store for a Swedish streetwear brand, drawn from scratch and built as its own Shopify theme.
+- [Peter Baho](https://natanielataseven.github.io/case-peterbaho.html): Photographer's portfolio. A portfolio for a wedding and portrait photographer in Stockholm, with the pictures first and very little else.
+- [LexSeven](https://natanielataseven.github.io/case-lexseven.html): Law firm website. A calm, black-and-white website for a law firm in Södertälje, where clients find the right lawyer in a few clicks.
+- [DIO Södermalm](https://natanielataseven.github.io/case-dio.html): Restaurant launch page. A launch page for a new Italian kitchen and bar at Medborgarplatsen, with its own mailing list for opening day.
+
+## Apps
+- [Privera](https://natanielataseven.github.io/case-privera.html): Desktop app. Finds and masks personal data in legal documents, entirely on the lawyer's own machine.
+- [Video Processor Pro](https://natanielataseven.github.io/case-vpp.html): Desktop app. Turns full videos into publish-ready shorts with titles and hashtags written for you.
+- [File Converter](https://natanielataseven.github.io/case-converter.html): Web app. Calculator files become editable text and go back byte for byte, with nothing uploaded.
+
+## Research
+- [Turncoat](https://natanielataseven.github.io/case-turncoat.html): AI security research. Measures how often AI agents with tools get hijacked by prompt injection, and whether a defense holds.
+- [Risk analysis of a city's invoices](https://natanielataseven.github.io/case-thesis.html): Published bachelor's thesis. A seven-module Python system that screened 5.4 million municipal transactions, with flagged cases checked against public records.
+- [Rosetta](https://natanielataseven.github.io/case-rosetta.html): Open-source research software. Names unknown columns in battery-lab data from physics, without a language model.
+
+## About
+- [Home](https://natanielataseven.github.io/): All projects, a short introduction and contact details.
+- [CV](https://natanielataseven.github.io/cv.html): Education, experience and skills.
