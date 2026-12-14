@@ -147,6 +147,8 @@
       overflow: hidden;
       margin: 6px 0 22px;
     }
+    .media-crop video { width: 100%; height: auto; aspect-ratio: 16 / 9; display: block; background: #eef1f8; }
+    .media-note { font-size: .8125rem; color: var(--text-3); }
     .media-crop img { width: 100%; height: auto; display: block; margin: 0 !important; border: none !important; border-radius: 0 !important; }
 
     .case-step > p { max-width: 66ch; margin-bottom: 16px; }
@@ -233,9 +235,15 @@
         <span class="case-step__num">See it work</span>
         <h2>Open, review, export</h2>
         <div class="media-crop">
-          <img src="assets/images/privera/app-ui.webp" alt="Privera's review view: detected sensitive data grouped by category, ready to mask" loading="lazy" width="1600" height="900">
+          <!-- preload="none": filmen (15 MB) hämtas först när besökaren trycker på play -->
+          <video controls playsinline preload="none" poster="assets/images/privera/privera-film-poster.jpg" width="1280" height="720" aria-label="Film: how Privera works, shown on a made-up municipal decision">
+            <source src="assets/video/privera-film.mp4" type="video/mp4">
+            <track kind="subtitles" src="assets/video/privera-film.en.vtt" srclang="en" label="English" default>
+            <track kind="captions" src="assets/video/privera-film.sv.vtt" srclang="sv" label="Svenska">
+          </video>
         </div>
         <p>The document renders in the center with every hit color-coded and grouped by category on the right. Toggle categories, click a hit to exclude it, or draw your own redactions. Then export a clean file. <a href="https://privera.se" target="_blank" rel="noopener">Try it at privera.se ↗</a></p>
+        <p class="media-note">The film is two and a half minutes, in Swedish with English subtitles. The document is made up and the narrator is an AI voice.</p>
       </section>
 
       <section class="case-step">

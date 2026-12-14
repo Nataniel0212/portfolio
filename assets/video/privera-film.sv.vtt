@@ -1,0 +1,179 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:02.770
+Den här handlingen ser maskerad ut.
+
+2
+00:00:02.810 --> 00:00:05.410
+Men markerar man raden och kopierar den,
+
+3
+00:00:05.450 --> 00:00:08.940
+följer namnet,
+personnumret och adressen med.
+
+4
+00:00:12.251 --> 00:00:17.091
+Kommuner, a-kassor och myndigheter
+lämnar ut handlingar varje dag.
+
+5
+00:00:17.541 --> 00:00:21.061
+Personuppgifterna ska bort först,
+och ofta görs det för hand.
+
+6
+00:00:21.101 --> 00:00:24.821
+Det tar tid,
+och det som inte syns missas lätt.
+
+7
+00:00:24.861 --> 00:00:29.551
+Som text under svarta rutor,
+metadata och skannade sidor.
+
+8
+00:00:30.687 --> 00:00:32.117
+Det här är Privera.
+
+9
+00:00:32.157 --> 00:00:36.457
+Det hittar personuppgifter i dina
+dokument och tar bort dem på riktigt.
+
+10
+00:00:36.497 --> 00:00:39.527
+Allt körs lokalt, på din egen dator.
+
+11
+00:00:40.953 --> 00:00:42.763
+Här är en riktig körning.
+
+12
+00:00:42.803 --> 00:00:45.583
+Jag öppnar ett beslut
+från socialförvaltningen.
+
+13
+00:00:45.623 --> 00:00:48.763
+På en sekund har Privera markerat namn,
+
+14
+00:00:48.803 --> 00:00:52.553
+personnummer, adresser,
+telefonnummer och e-post.
+
+15
+00:00:53.470 --> 00:00:55.070
+Men det är du som bestämmer.
+
+16
+00:00:55.580 --> 00:00:59.770
+Handläggarens namn och kommunens namn
+ska synas, så jag avmarkerar dem.
+
+17
+00:01:01.455 --> 00:01:04.095
+Förhandsvisningen visar hur filen blir.
+
+18
+00:01:04.205 --> 00:01:07.385
+Vid exporten får jag en varning
+om diarienumret,
+
+19
+00:01:07.425 --> 00:01:09.625
+som kan leda tillbaka till originalet.
+
+20
+00:01:09.665 --> 00:01:12.715
+Här är det offentligt,
+så jag exporterar ändå.
+
+21
+00:01:17.255 --> 00:01:19.785
+Nu samma test på filen från Privera.
+
+22
+00:01:19.825 --> 00:01:22.625
+Under rutorna finns bara etiketter.
+
+23
+00:01:22.665 --> 00:01:25.775
+Uppgifterna är borttagna, inte övermålade.
+
+24
+00:01:27.943 --> 00:01:29.073
+Så fungerar det.
+
+25
+00:01:29.113 --> 00:01:33.653
+Regler och Kungliga bibliotekets
+svenska språkmodell hittar uppgifterna.
+
+26
+00:01:33.693 --> 00:01:37.203
+Skannade sidor läses med textigenkänning.
+
+27
+00:01:37.502 --> 00:01:38.432
+Du granskar.
+
+28
+00:01:38.472 --> 00:01:42.682
+Vid exporten tas texten
+bort och metadata rensas.
+
+29
+00:01:42.852 --> 00:01:45.592
+Sist läser en kontroll den färdiga filen.
+
+30
+00:01:45.632 --> 00:01:48.182
+Finns något kvar, sparas ingenting.
+
+31
+00:01:49.942 --> 00:01:50.912
+Och vi mäter det.
+
+32
+00:01:50.952 --> 00:01:54.452
+Vi prövar motorn mot hundraåtta
+kända sätt att läcka.
+
+33
+00:01:54.492 --> 00:01:57.442
+I dag är alla hundraåtta stängda.
+
+34
+00:01:59.020 --> 00:02:00.950
+Inget verktyg hittar allt.
+
+35
+00:02:00.990 --> 00:02:05.210
+I vår testsamling hittar Privera
+nittiofem procent av namnen.
+
+36
+00:02:05.250 --> 00:02:08.720
+Därför granskar du alltid
+innan du exporterar.
+
+37
+00:02:10.342 --> 00:02:13.172
+Privera är byggt för kommuner, a-kassor,
+
+38
+00:02:13.212 --> 00:02:16.492
+myndigheter och lärosäten
+som lämnar ut handlingar.
+
+39
+00:02:16.532 --> 00:02:18.922
+Prova gratis i sju dagar.
+
+40
+00:02:19.550 --> 00:02:23.830
+Privera. Avidentifiera säkert,
+lokalt och snabbare.

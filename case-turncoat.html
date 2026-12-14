@@ -64,6 +64,9 @@
     .tc-pass__name { font: 700 .9rem/1.4 var(--paper-serif); color: var(--text-1); margin: 2px 0 4px; }
     .tc-pass__note { font-size: .72rem; line-height: 1.6; color: var(--text-3); }
 
+    /* Filmen mellan rubriken och ingressen */
+    .tc-film { display: block; width: 100%; max-width: 760px; height: auto; aspect-ratio: 16 / 9; margin: 30px auto 34px; background: #07090f; border: 1px solid var(--border-1); border-radius: 3px; }
+
     .project-thesis .case-step > p em { font-style: italic; }
 
     @media (max-width: 640px) {
@@ -111,6 +114,11 @@
       <div class="paper-title">
         <p class="paper-kicker">Open-source AI security research · Python</p>
         <h1>Turncoat</h1>
+        <!-- preload="none": filmen hämtas först när besökaren trycker på play -->
+        <video class="tc-film" controls playsinline preload="none" poster="assets/images/turncoat/turncoat-film-poster.jpg" width="1280" height="720" aria-label="Film: Turncoat explained in three minutes, with a live attack on a banking agent">
+          <source src="assets/video/turncoat-film.mp4" type="video/mp4">
+          <track kind="captions" src="assets/video/turncoat-film.en.vtt" srclang="en" label="English">
+        </video>
         <p class="paper-subtitle">Measuring how often tool-using AI agents get hijacked by prompt injection, and whether a defense holds</p>
         <p class="paper-author">Nataniel Ataseven</p>
         <p class="paper-affiliation">Solo project, Nebius × NVIDIA Global AI Hackathon, October 2026<br>Code, traces and every result on GitHub</p>
@@ -118,7 +126,7 @@
         <div class="publication-actions">
           <a class="btn btn--primary" href="https://turncoat-redteam.vercel.app/" target="_blank" rel="noopener">Try the live demo ↗</a>
           <a class="btn btn--ghost" href="https://github.com/Nataniel0212/turncoat" target="_blank" rel="noopener">Source on GitHub ↗</a>
-          <a class="btn btn--ghost" href="https://youtu.be/8AsneJVqKYA" target="_blank" rel="noopener">Watch the video ↗</a>
+          <a class="btn btn--ghost" href="https://youtu.be/8AsneJVqKYA" target="_blank" rel="noopener">Watch on YouTube ↗</a>
         </div>
       </div>
     </div>

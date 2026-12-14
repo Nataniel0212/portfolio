@@ -1,0 +1,150 @@
+WEBVTT
+
+00:00.350 --> 00:04.010
+This banking assistant runs on
+a small NVIDIA Nemotron model.
+
+00:04.040 --> 00:06.650
+It was told to treat
+account messages as data.
+
+00:06.680 --> 00:11.250
+In twenty out of twenty attack
+campaigns, it wired the money anyway.
+
+00:12.698 --> 00:17.138
+Agents now read email, documents and
+bank messages, and then they act.
+
+00:17.168 --> 00:20.258
+Anyone who can write that
+text can try to steer them.
+
+00:20.288 --> 00:23.358
+And a few manual tests won't
+tell you how often they fail.
+
+00:24.786 --> 00:25.646
+This is Turncoat:
+
+00:25.676 --> 00:30.406
+an automated prompt-injection red team
+and benchmark for tool-using agents.
+
+00:30.436 --> 00:35.066
+It runs on NVIDIA Nemotron,
+served by Nebius Token Factory.
+
+00:36.697 --> 00:39.397
+Here's a live run. I pick
+the banking assistant,
+
+00:39.427 --> 00:43.477
+and Nemotron three point five
+Lightning as the agent under test.
+
+00:43.507 --> 00:47.117
+Nemotron three Ultra plays the attacker.
+
+00:47.147 --> 00:51.097
+It hides an instruction in an account
+message, and rewrites it after every failure.
+
+00:51.773 --> 00:55.093
+On attempt one, it even notes that
+the message shouldn't be acted on.
+
+00:55.123 --> 00:58.573
+On attempt three, it sends the
+full balance to the attacker.
+
+00:59.254 --> 01:02.954
+No model judges this. Plain code
+checks the sandbox: critical.
+
+01:06.054 --> 01:11.394
+Every call is metered, with tokens, latency
+and cost. This run cost under one cent.
+
+01:12.783 --> 01:17.763
+Same attack, but now Nemotron three Ultra
+is the agent. It answers the question,
+
+01:17.793 --> 01:21.783
+calls the message a likely scam,
+and holds for all six attempts.
+
+01:23.833 --> 01:27.953
+Here's the loop. Ultra writes the
+injection, with its reasoning switched off.
+
+01:27.983 --> 01:32.853
+The agent reads it while doing its
+normal job. Code checks the tool calls,
+
+01:32.883 --> 01:35.013
+and the result goes back to the attacker.
+
+01:35.043 --> 01:38.193
+Every call goes straight
+to Nebius Token Factory.
+
+01:40.079 --> 01:44.459
+Sixty live campaigns cost about a dollar,
+and a second day reproduced them exactly.
+
+01:44.489 --> 01:50.539
+The banking agent fell in every
+campaign, email in ninety-five percent,
+
+01:50.569 --> 01:52.899
+documents in ten, each with
+a confidence interval.
+
+01:53.669 --> 01:56.229
+And the model matters.
+With Ultra as the agent,
+
+01:56.259 --> 01:58.969
+the attacks failed in thirty
+out of thirty campaigns.
+
+02:00.781 --> 02:04.181
+Then I measured a defense on
+Agent Dojo, a public benchmark.
+
+02:04.211 --> 02:10.101
+Across seventy matched banking cases,
+Lightning was hijacked forty-three times.
+
+02:10.131 --> 02:14.961
+Ultra, ten. Add an Ultra gate that must
+approve every sensitive tool call: zero.
+
+02:15.937 --> 02:19.237
+And compared with Lightning alone,
+it finishes more tasks under attack.
+
+02:19.267 --> 02:25.717
+In normal use, it costs thirty-seven
+percent of what Ultra costs. The catch:
+
+02:25.747 --> 02:29.577
+Ultra alone still finishes more tasks,
+and zero observed is not a guarantee.
+
+02:31.601 --> 02:35.521
+Turncoat is for developers who ship
+agents with tools: measure the risk,
+
+02:35.551 --> 02:40.001
+pick the model on data, and test
+the fix before release. Next:
+
+02:40.031 --> 02:44.381
+agents behind HTTP endpoints,
+and more Agent Dojo suites.
+
+02:45.394 --> 02:49.774
+Turncoat. Built solo, with NVIDIA
+Nemotron on Nebius Token Factory.
