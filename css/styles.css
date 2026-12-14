@@ -1687,43 +1687,6 @@ body[data-project="next"] .scene__shade { --ink: 8 16 30; opacity: .7; }
 }
 .case-cta p { color: var(--text-1); font-weight: 500; }
 
-/* ============ COOKIE BANNER (skapas av js/analytics.js) ============ */
-.cookie-banner {
-  position: fixed;
-  bottom: 20px;
-  left: 20px;
-  z-index: 1000;
-  max-width: 380px;
-  background: var(--bg-2);
-  border: 1px solid var(--border-2);
-  border-radius: var(--radius-sm);
-  padding: 18px;
-  box-shadow: 0 10px 36px rgba(0, 0, 0, .5);
-  opacity: 0;
-  transform: translateY(12px);
-  transition: opacity var(--dur-base) var(--ease-std), transform var(--dur-base) var(--ease-out);
-}
-.cookie-banner.is-visible { opacity: 1; transform: none; }
-.cookie-banner__text { font-size: .8125rem; color: var(--text-2); margin-bottom: 12px; }
-.cookie-banner__actions { display: flex; gap: 8px; justify-content: flex-end; }
-.cookie-banner__btn {
-  font-family: var(--font-sans);
-  font-size: .8125rem;
-  font-weight: 600;
-  padding: 7px 16px;
-  border-radius: 99px;
-  cursor: pointer;
-  transition: background var(--dur-fast) var(--ease-std), border-color var(--dur-fast) var(--ease-std);
-}
-.cookie-banner__btn--accept { background: var(--accent); color: var(--on-accent); border: 1px solid var(--accent); }
-.cookie-banner__btn--accept:hover { background: var(--accent-hover); }
-.cookie-banner__btn--decline { background: none; color: var(--text-2); border: 1px solid var(--border-2); }
-.cookie-banner__btn--decline:hover { border-color: var(--text-3); color: var(--text-1); }
-
-@media (max-width: 520px) {
-  .cookie-banner { left: 10px; right: 10px; bottom: 10px; max-width: none; }
-}
-
 /* ============ REVEAL (opt-in motion) ============ */
 @media (prefers-reduced-motion: no-preference) {
   .reveal {

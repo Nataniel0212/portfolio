@@ -7,11 +7,10 @@
 /* Menyn har sidans egen färg */
 .nav { background: var(--bg-0); background: color-mix(in srgb, var(--bg-0) 88%, transparent); }
 
-/* Ljusa sidor: linjer, mobilmeny och kakruta följer med */
+/* Ljusa sidor: linjer och mobilmeny följer med */
 body.site-light { --border-1: rgba(20, 20, 24, .12); --border-2: rgba(20, 20, 24, .28); }
 .site-light .nav__cv:hover { color: var(--accent); }
 .site-light .mobile-menu { background: var(--bg-0); }
-.site-light .cookie-banner { background: var(--bg-2); box-shadow: 0 10px 36px rgba(20, 20, 24, .16); }
 
 /* ============ Topp ============ */
 .site-hero { padding: 124px 0 0; }
