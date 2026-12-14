@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Peter Baho · Portfolio for a photographer | Nataniel Ataseven</title>
+  <meta name="description" content="How I designed and built the portfolio of Peter Baho, a wedding and portrait photographer in Stockholm. Large pictures, small files and a static site.">
+  <meta name="theme-color" content="#fbfaf7">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/favicon-512.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Peter Baho · Portfolio for a photographer">
+  <meta property="og:description" content="An image-first portfolio for a wedding and portrait photographer in Stockholm.">
+  <meta property="og:url" content="https://natanielataseven.github.io/case-peterbaho.html">
+  <meta property="og:image" content="https://natanielataseven.github.io/assets/og-image-v2.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://natanielataseven.github.io/case-peterbaho.html">
+  <link rel="preload" href="assets/fonts/space-grotesk-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css?v=26">
+  <link rel="stylesheet" href="css/site-case.css?v=1">
+
+  <!-- Peter Baho-tema: samma varma vita papper och svarta text som på peterbaho.se -->
+  <style>
+    body.project-peterbaho {
+      --bg-0: #fbfaf7;
+      --bg-1: #f5f3ee;
+      --bg-2: #f1eee8;
+      --text-1: #15140f;
+      --text-2: #4b4942;
+      --text-3: #696559;
+      --accent: #15140f;
+      --accent-hover: #3a3830;
+      --accent-soft: rgba(21, 20, 15, .05);
+      --on-accent: #ffffff;
+      background: var(--bg-0);
+    }
+  </style>
+</head>
+<body class="project-peterbaho site-light">
+
+  <nav class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">Nataniel Ataseven</a>
+      <div class="nav__links">
+        <a href="research.html" class="nav__link">Research</a>
+        <a href="apps.html" class="nav__link">Apps</a>
+        <a href="websites.html" class="nav__link" aria-current="true">Websites</a>
+        <a href="index.html#about" class="nav__link">About</a>
+        <a href="index.html#contact" class="nav__link">Contact</a>
+        <a href="cv.html" class="nav__cv">View CV</a>
+      </div>
+      <button class="nav__hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="research.html">Research</a>
+    <a href="apps.html">Apps</a>
+    <a href="websites.html" aria-current="true">Websites</a>
+    <a href="index.html#about">About</a>
+    <a href="index.html#contact">Contact</a>
+    <a href="cv.html">View CV</a>
+  </div>
+
+  <header class="site-hero">
+    <div class="container">
+      <a href="websites.html#peterbaho" class="case-hero__back">← Back to Websites</a>
+      <div class="site-hero__row">
+        <div>
+          <h1>Peter Baho</h1>
+          <p class="site-hero__tag">A portfolio for a wedding and portrait photographer in Stockholm, with the pictures first and very little else.</p>
+        </div>
+        <div class="site-hero__actions">
+          <a href="https://peterbaho.se/" class="btn btn--primary" target="_blank" rel="noopener">Visit peterbaho.se <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="browser">
+          <div class="browser__bar" aria-hidden="true">peterbaho.se</div>
+          <img src="assets/images/peterbaho/shot-home-1000.webp" srcset="assets/images/peterbaho/shot-home-1000.webp 1000w, assets/images/peterbaho/shot-home.webp 2000w" sizes="(min-width: 1140px) 1090px, calc(100vw - 50px)" alt="Peter Baho start page: the name centred above a wide photo of a bride and groom laughing in an open car" width="2000" height="1250" fetchpriority="high">
+        </div>
+        <div class="phone">
+          <img src="assets/images/peterbaho/phone-home.webp" alt="The same start page on a phone" width="600" height="1298">
+        </div>
+      </div>
+
+      <dl class="site-facts">
+        <div><dt>Client</dt><dd>Peter Baho, photographer</dd></div>
+        <div><dt>My part</dt><dd>Design, code and launch</dd></div>
+        <div><dt>Built with</dt><dd>HTML, CSS, JavaScript, Python</dd></div>
+        <div><dt>Live since</dt><dd>November 2026</dd></div>
+      </dl>
+    </div>
+  </header>
+
+  <main class="case-body site-body">
+    <div class="container">
+
+      <section class="case-step">
+        <span class="case-step__num">What it is</span>
+        <h2>A white page around the photographs</h2>
+        <p>Peter Baho photographs weddings, civil ceremonies, baptisms and parties in Stockholm, along with portraits and fashion editorials. The site holds all of it on a white page with the name in the middle, a menu in the corner and the pictures as large as the screen allows.</p>
+        <p>Each kind of work has its own page, so a couple planning a wedding goes straight to the weddings and a magazine goes straight to the editorials.</p>
+        <figure class="shot">
+          <div class="browser">
+            <div class="browser__bar" aria-hidden="true">peterbaho.se</div>
+            <img src="assets/images/peterbaho/shot-weddings-1000.webp" srcset="assets/images/peterbaho/shot-weddings-1000.webp 1000w, assets/images/peterbaho/shot-weddings.webp 2000w" sizes="(min-width: 1180px) 1030px, calc(100vw - 50px)" alt="The weddings page with three photographs in a row below the heading" loading="lazy" width="2000" height="1250">
+          </div>
+        </figure>
+      </section>
+
+      <section class="case-step">
+        <span class="case-step__num">The build</span>
+        <h2>Large pictures, small files</h2>
+        <p>Photographs are what people come for, and they are also what makes a photography site slow. I wrote a set of Python scripts that turn the originals into several sizes, build the pages and check the result before anything is published. A phone downloads a small file, and a click opens a version that is 2,400 pixels wide.</p>
+        <p>All 415 photographs have a written description, which helps search engines as well as visitors who use a screen reader.</p>
+        <figure class="shot">
+          <div class="phones">
+            <div class="phone"><img src="assets/images/peterbaho/phone-home.webp" alt="Peter Baho start page on a phone" loading="lazy" width="600" height="1298"></div>
+            <div class="phone"><img src="assets/images/peterbaho/phone-weddings.webp" alt="The weddings page on a phone" loading="lazy" width="600" height="1298"></div>
+          </div>
+        </figure>
+      </section>
+
+      <section class="case-step">
+        <span class="case-step__num">Getting in touch</span>
+        <h2>From a picture to an enquiry</h2>
+        <p>Enquiries arrive through a contact form on the site. Visits are counted without cookies, so nobody has to click away a banner before they see the first picture.</p>
+        <figure class="shot">
+          <div class="browser">
+            <div class="browser__bar" aria-hidden="true">peterbaho.se</div>
+            <img src="assets/images/peterbaho/shot-portraits-1000.webp" srcset="assets/images/peterbaho/shot-portraits-1000.webp 1000w, assets/images/peterbaho/shot-portraits.webp 2000w" sizes="(min-width: 1180px) 1030px, calc(100vw - 50px)" alt="The portraits and editorial page with three beauty portraits" loading="lazy" width="2000" height="1250">
+          </div>
+        </figure>
+      </section>
+
+      <div class="case-insight">
+        <strong>The result:</strong> a portfolio where hundreds of photographs load quickly and the photographer’s own style is what you remember.
+      </div>
+
+      <div class="case-cta">
+        <a href="index.html#contact" class="btn btn--primary">Start a project →</a>
+        <a href="case-lexseven.html" class="btn btn--ghost">Next: LexSeven →</a>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© 2026 Nataniel Ataseven</p>
+      <p><a href="index.html" style="color:inherit">← Back to portfolio</a></p>
+    </div>
+  </footer>
+
+  <script src="js/main.js?v=21"></script>
+  <script src="js/analytics.js?v=2"></script>
+</body>
+</html>

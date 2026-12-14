@@ -261,6 +261,10 @@ body[data-category="apps"]     { background: #081712; --glow-a: rgba(110, 220, 1
   overflow: hidden;
 }
 
+/* Startsidan: rubriken för de utvalda projekten syns i nederkant, så att man
+   förstår att det finns mer nedanför karusellen. */
+.research-home .orbit { min-height: calc(100svh - 128px); }
+
 /* Ambient glow — färg styrs av kategorin via --glow-a/--glow-b */
 .orbit::before,
 .orbit::after {
@@ -308,7 +312,7 @@ body[data-category="apps"]     { background: #081712; --glow-a: rgba(110, 220, 1
   object-fit: cover;
   object-position: center 30%;
   opacity: 0;
-  filter: brightness(.38) saturate(.85);
+  filter: brightness(.86);
   animation: sceneSlideshow 24s var(--ease-std) infinite;
 }
 .scene__img--b { animation-delay: 8s; }
@@ -328,9 +332,9 @@ body[data-category="apps"]     { background: #081712; --glow-a: rgba(110, 220, 1
   width: 100%;
   height: 100%;
   object-fit: cover;
-  /* Kraftigt suddad: videon ska läsas som textur, inte som text bakom namnet */
-  filter: brightness(.28) saturate(.8) blur(7px);
-  transform: scale(1.12);
+  /* Lätt suddad: man ska se att det är appen, men inte försöka läsa den */
+  filter: brightness(.66) saturate(1) blur(2.5px);
+  transform: scale(1.06);
 }
 
 /* Research: fallande guldsiffror (genereras av js/main.js i [data-rain]) */
@@ -348,13 +352,16 @@ body[data-category="apps"]     { background: #081712; --glow-a: rgba(110, 220, 1
 }
 @keyframes rainFall { to { transform: translateY(200%); } }
 
-/* Mörk gradient ovanpå scenen så text/klot alltid är läsbara */
+/* Skuggan ligger bakom texten i mitten, så att bilden får synas i sin egen
+   ljusstyrka runt omkring. --ink är kategorins eller projektets djupa ton, så
+   att vita skärmbilder blir färgade i stället för grå. */
 .scene__shade {
+  --ink: 10 9 7;
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(10, 9, 7, .72) 0%, rgba(10, 9, 7, .25) 30%, rgba(10, 9, 7, .25) 62%, rgba(10, 9, 7, .88) 100%),
-    radial-gradient(ellipse at center, rgba(10, 9, 7, 0) 40%, rgba(10, 9, 7, .45) 100%);
+    radial-gradient(ellipse var(--shade-w, 60%) 84% at 50% 50%, rgb(var(--ink) / .84) 0%, rgb(var(--ink) / .76) 48%, rgb(var(--ink) / 0) 100%),
+    linear-gradient(180deg, rgb(var(--ink) / .5) 0%, rgb(var(--ink) / .2) 30%, rgb(var(--ink) / .2) 66%, rgb(var(--ink) / .92) 100%);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -456,32 +463,33 @@ body[data-category="apps"]     { background: #081712; --glow-a: rgba(110, 220, 1
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: .45;
-  filter: brightness(.7) saturate(.85);
 }
 .orb__media::after {
   content: '';
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: radial-gradient(circle at 32% 26%, rgba(255, 255, 255, .06) 0%, rgba(13, 11, 9, .25) 55%, rgba(13, 11, 9, .82) 100%);
+  background: radial-gradient(circle at 34% 28%, rgba(255, 255, 255, .10) 0%, rgba(13, 11, 9, 0) 42%, rgba(13, 11, 9, .55) 100%);
 }
 .orb__media .rain span { font-size: 11px; color: rgba(224, 118, 60, .45); }
-/* Vitt papper (avhandlingens omslag) blir annars för ljust bakom ikonen */
-.orb__media--paper img { opacity: .5; filter: brightness(.42) sepia(.35) saturate(.7); }
+/* Vitt papper får en varm ton, annars lyser klotet starkare än allt annat */
+.orb__media--paper img { filter: brightness(.86) sepia(.22); }
+/* Ikonen behövs bara i klot som saknar eget motiv */
+.orb:has(.orb__media img) > svg,
+.orb:has(.orb__hex) > svg { display: none; }
 
-.orb svg { position: relative; z-index: 1; width: 30px; height: 30px; margin-top: -26px; color: var(--text-2); transition: color 300ms var(--ease-std), opacity 550ms var(--ease-std); filter: drop-shadow(0 2px 8px rgba(0, 0, 0, .8)); }
-/* Etiketten ligger fritt: under ikonen i mittklotet, och under sidoklotet
-   (utanför den förminskade sfären) så att den går att läsa även på mobil. */
+.orb svg { position: relative; z-index: 1; width: 34px; height: 34px; color: var(--text-2); transition: color 300ms var(--ease-std), opacity 550ms var(--ease-std); filter: drop-shadow(0 2px 8px rgba(0, 0, 0, .8)); }
+/* Etiketten ligger under klotet, både i mitten och på sidorna, så att bilden
+   är fri och namnet går att läsa även på mobil. */
 .orb__label {
   position: absolute;
   z-index: 1;
   left: 50%;
   top: 50%;
-  transform: translate(-50%, 14px);
+  transform: translate(-50%, calc(var(--orb-size) / 2 + 12px));
   transform-origin: 50% 0;
   width: max-content;
-  max-width: 180px;
+  max-width: 220px;
   text-align: center;
   line-height: 1.25;
   font-size: .9375rem;
@@ -513,14 +521,14 @@ body[data-category="apps"]     { background: #081712; --glow-a: rgba(110, 220, 1
   border-color: rgba(255, 255, 255, .07);
   box-shadow: none;
 }
-.orb--left::before, .orb--right::before { opacity: .42; }
-.orb--left .orb__media, .orb--right .orb__media { opacity: .4; filter: saturate(.5) brightness(.75); }
-.orb--left svg, .orb--right svg { opacity: .45; }
-.orb--left .orb__label, .orb--right .orb__label { color: var(--text-2); }
+.orb--left::before, .orb--right::before { opacity: .7; }
+.orb--left .orb__media, .orb--right .orb__media { opacity: .82; filter: saturate(.8) brightness(.72); }
+.orb--left svg, .orb--right svg { opacity: .7; }
+.orb--left .orb__label, .orb--right .orb__label { color: #cdc9be; }
 .orb--left  { transform: translate(calc(-50% - var(--orb-shift)), calc(-50% + 8%)) scale(.55); }
 .orb--right { transform: translate(calc(-50% + var(--orb-shift)), calc(-50% + 8%)) scale(.55); }
-.orb--left:hover::before, .orb--right:hover::before { opacity: .65; }
-.orb--left:hover .orb__media, .orb--right:hover .orb__media { opacity: .6; }
+.orb--left:hover::before, .orb--right:hover::before { opacity: 1; }
+.orb--left:hover .orb__media, .orb--right:hover .orb__media { opacity: 1; filter: none; }
 
 /* Sidoklotet är skalat till .55, etiketten skalas upp igen (≈ 13 px) och
    hamnar under sfären. Bara transform ändras, så storleken glider mjukt. */
@@ -603,7 +611,7 @@ a.orb { text-decoration: none; }
   display: grid;
   width: 100%;
   max-width: 640px;
-  margin-top: 6px;
+  margin-top: 24px;
 }
 .orbit__panel {
   grid-area: 1 / 1;
@@ -685,12 +693,28 @@ body[data-project="lexseven"]  { background: #111318; --glow-a: rgba(162, 185, 1
 body[data-project="dio"]       { background: #000e02; --glow-a: rgba(239, 237, 227, .05); --glow-b: rgba(30, 90, 45, .10); }
 body[data-project="next"]      { background: #0a1424; --glow-a: rgba(120, 160, 255, .12); --glow-b: rgba(60, 90, 180, .09); }
 
+/* Samma toner som bakgrunderna ovan, som skugga över scenerna */
+body[data-category="research"] .scene__shade { --ink: 20 13 5; }
+body[data-category="websites"] .scene__shade { --ink: 8 13 23; }
+body[data-category="apps"] .scene__shade { --ink: 5 18 14; }
+body[data-project="privera"] .scene__shade { --ink: 7 15 25; }
+body[data-project="vpp"] .scene__shade { --ink: 11 10 20; }
+body[data-project="converter"] .scene__shade { --ink: 7 14 12; }
+body[data-project="stanek"] .scene__shade,
+body[data-project="peterbaho"] .scene__shade { --ink: 11 10 8; }
+body[data-project="lexseven"] .scene__shade { --ink: 12 14 19; }
+/* De tecknade scenerna är redan mörka: där räcker en antydan till skugga */
+body[data-project="rosetta"] .scene__shade { --ink: 12 23 26; opacity: .8; }
+body[data-project="turncoat"] .scene__shade { --ink: 12 13 17; opacity: .5; }
+body[data-project="dio"] .scene__shade { --ink: 0 14 2; opacity: .3; }
+body[data-project="next"] .scene__shade { --ink: 8 16 30; opacity: .7; }
+
 /* Scener som inte syns ska inte animera i onödan */
 .scene__layer:not(.is-active),
 .scene__layer:not(.is-active) * { animation-play-state: paused !important; }
 
 /* Skärmbilder med låg upplösning: mjukare och mörkare som bakgrund */
-.scene__img--soft { filter: brightness(.36) saturate(.9) blur(3px); }
+.scene__img--soft { filter: brightness(.8) saturate(1) blur(2px); }
 
 /* Rosetta: okända byte-kolumner som får namn ur fysiken (js/main.js) */
 .hexscene {
@@ -711,7 +735,7 @@ body[data-project="next"]      { background: #0a1424; --glow-a: rgba(120, 160, 2
   font-size: .6875rem;
   letter-spacing: .04em;
   white-space: nowrap;
-  color: rgba(150, 200, 210, .42);
+  color: rgba(150, 200, 210, .6);
   padding: 8px 0;
   border-bottom: 1px solid rgba(150, 200, 210, .16);
   transition: color 500ms var(--ease-std), border-color 500ms var(--ease-std);
@@ -730,10 +754,10 @@ body[data-project="next"]      { background: #0a1424; --glow-a: rgba(120, 160, 2
   font-size: .75rem;
   line-height: 1.9;
   white-space: pre;
-  color: rgba(150, 200, 210, .075);
+  color: rgba(150, 200, 210, .15);
   animation: hexScroll 40s linear infinite;
 }
-.hexcol.is-named .hexcol__bytes { color: rgba(150, 200, 210, .15); }
+.hexcol.is-named .hexcol__bytes { color: rgba(150, 200, 210, .3); }
 @keyframes hexScroll { to { transform: translateY(-50%); } }
 
 /* "Nästa sajt": en ritning av en hemsida som byggs upp, ruta för ruta */
@@ -750,7 +774,7 @@ body[data-project="next"]      { background: #0a1424; --glow-a: rgba(120, 160, 2
 .blueprint__frame { position: absolute; left: 50%; top: 50%; width: min(78vw, 1040px); height: min(70vh, 640px); transform: translate(-50%, -50%); }
 .blueprint__box {
   position: absolute;
-  border: 1px solid rgba(120, 160, 255, .3);
+  border: 1px solid rgba(120, 160, 255, .42);
   border-radius: 6px;
   background: rgba(120, 160, 255, .03);
   opacity: 0;
@@ -772,17 +796,19 @@ body[data-project="next"]      { background: #0a1424; --glow-a: rgba(120, 160, 2
   align-items: center;
   justify-content: center;
   font-family: var(--font-mono);
-  font-size: 10px;
-  line-height: 1.7;
+  font-size: .9375rem;
+  line-height: 1.75;
   white-space: pre;
-  color: rgba(150, 200, 210, .3);
+  color: rgba(150, 200, 210, .62);
 }
+/* Raden som fått sitt namn */
+.orb__hex b { font-weight: 500; color: #f0be96; }
 .orb__blueprint {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(120, 160, 255, .16) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(120, 160, 255, .16) 1px, transparent 1px);
+    linear-gradient(rgba(120, 160, 255, .28) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120, 160, 255, .28) 1px, transparent 1px);
   background-size: 22px 22px;
 }
 
@@ -798,7 +824,7 @@ body[data-project="next"]      { background: #0a1424; --glow-a: rgba(120, 160, 2
   font-family: var(--font-mono);
   font-size: .875rem;
   line-height: 2.6;
-  color: rgba(205, 210, 225, .14);
+  color: rgba(205, 210, 225, .26);
   -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
   mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
 }
@@ -809,8 +835,8 @@ body[data-project="next"]      { background: #0a1424; --glow-a: rgba(120, 160, 2
 .attacklog > span:nth-child(5) { animation-delay: 3.6s; }
 .attacklog > span:nth-child(6) { animation-delay: 4.5s; }
 .attacklog b { font-weight: 500; }
-.attacklog .is-safe { color: rgba(110, 200, 150, .38); }
-.attacklog .is-critical { color: rgba(240, 110, 85, .6); }
+.attacklog .is-safe { color: rgba(110, 200, 150, .6); }
+.attacklog .is-critical { color: rgba(240, 110, 85, .9); }
 @keyframes attackLine {
   0%   { opacity: 0; transform: translateY(6px); }
   4%   { opacity: 1; transform: none; }
@@ -818,7 +844,6 @@ body[data-project="next"]      { background: #0a1424; --glow-a: rgba(120, 160, 2
   90%  { opacity: 0; }
   100% { opacity: 0; }
 }
-.orb__hex--turncoat { color: rgba(240, 130, 105, .2); }
 
 /* DIO Södermalm: loggan (D, I, O) ritas fram som linjeteckning i varumärkets
    cream på den platta mörkgröna botten, utan sken, som på diosodermalm.se */
@@ -828,7 +853,7 @@ body[data-project="next"]      { background: #0a1424; --glow-a: rgba(120, 160, 2
   top: 50%;
   width: min(84vw, 1100px);
   transform: translate(-50%, -46%);
-  stroke: rgba(239, 237, 227, .16);
+  stroke: rgba(239, 237, 227, .34);
   /* viewBox-enheter: ca 1,5 px när loggan är 1100 px bred */
   stroke-width: .85;
 }
@@ -856,7 +881,7 @@ body[data-project="next"]      { background: #0a1424; --glow-a: rgba(120, 160, 2
   width: 88%;
   height: 88%;
   transform: translate(-50%, -50%);
-  border: 1.5px solid rgba(239, 237, 227, .3);
+  border: 1.5px solid rgba(239, 237, 227, .6);
   border-radius: 50%;
 }
 
@@ -1010,6 +1035,116 @@ body[data-project="next"]      { background: #0a1424; --glow-a: rgba(120, 160, 2
   line-height: 1.15;
 }
 .section__title em { font-style: normal; color: var(--accent); }
+
+/* ============ UTVALDA PROJEKT (startsidan) ============
+   Tre breda rader i växlande riktning: bild eller film, en siffra, en mening. */
+.picks { padding: 40px 0 112px; background: var(--bg-0); position: relative; }
+.picks__head { max-width: none; margin-bottom: 56px; }
+.picks__head .section__title { margin: 0; }
+
+.pick {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+.pick + .pick { margin-top: clamp(64px, 8vw, 104px); }
+.pick:nth-of-type(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.32fr); }
+.pick:nth-of-type(even) .pick__figure { order: 2; }
+
+.pick__figure { position: relative; }
+.pick__media {
+  display: block;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-1);
+  overflow: hidden;
+  background: var(--bg-2);
+  transition: border-color var(--dur-base) var(--ease-std);
+}
+.pick__media:hover { border-color: var(--border-2); }
+.pick__media video { display: block; width: 100%; height: 100%; }
+
+/* Uppsatsen: två riktiga sidor på ett pappersfärgat underlag */
+.pick__media--paper { position: relative; background: #d9d2c3; }
+.pick__media--paper img {
+  position: absolute;
+  top: 11%;
+  width: 47%;
+  height: auto;
+  box-shadow: 0 2px 6px rgba(40, 30, 15, .18), 0 18px 40px rgba(40, 30, 15, .28);
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+.pick__media--paper img:nth-child(1) { right: 5%; top: 17%; transform: rotate(3deg); }
+.pick__media--paper img:nth-child(2) { left: 6%; transform: rotate(-2.5deg); }
+.pick__media--paper:hover img:nth-child(1) { transform: rotate(3deg) translateY(-8px); }
+.pick__media--paper:hover img:nth-child(2) { transform: rotate(-2.5deg) translateY(-8px); }
+
+.pick__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: -.02em;
+  line-height: 1.2;
+  color: var(--text-1);
+}
+.pick__num {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 6.4vw, 5rem);
+  font-weight: 700;
+  letter-spacing: -.04em;
+  line-height: 1;
+  color: var(--accent);
+  margin-top: 24px;
+  white-space: nowrap;
+}
+.pick__label { color: var(--text-1); font-weight: 500; line-height: 1.45; max-width: 34ch; margin-top: 10px; }
+.pick__desc { max-width: 46ch; margin: 18px 0 26px; }
+
+/* Pausknapp på filmslingorna (skapas av js/main.js när de spelar av sig själva) */
+.loop-toggle {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .28);
+  background: rgba(14, 13, 11, .72);
+  color: #f4f2ec;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-std), color var(--dur-fast) var(--ease-std);
+}
+.loop-toggle:hover { border-color: var(--accent); color: var(--accent); }
+.loop-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.loop-toggle svg { width: 16px; height: 16px; }
+
+/* Ingången för den som söker en hemsida */
+.picks__sites {
+  margin-top: clamp(72px, 9vw, 112px);
+  padding-top: 40px;
+  border-top: 1px solid var(--border-1);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 48px;
+}
+.picks__sites h3 { font-family: var(--font-display); font-size: clamp(1.25rem, 2vw, 1.5rem); font-weight: 700; letter-spacing: -.02em; color: var(--text-1); margin-bottom: 6px; }
+.picks__sites p { max-width: 56ch; }
+.picks__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+@media (max-width: 900px) {
+  .pick, .pick:nth-of-type(even) { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .pick:nth-of-type(even) .pick__figure { order: 0; }
+  .pick__num { margin-top: 16px; }
+}
+@media (max-width: 768px) {
+  .picks { padding-bottom: 80px; }
+  .picks__head { margin-bottom: 36px; }
+}
 
 /* ============ WORK: KATEGORIER ============ */
 /* Varje kategori är en egen grupp: rubrikrad med nummer + hårlinje,
@@ -1622,6 +1757,8 @@ body[data-project="next"]      { background: #0a1424; --glow-a: rgba(120, 160, 2
   .nav__links { display: none; }
   .nav__hamburger { display: flex; }
   .orbit { padding: 96px 16px 40px; }
+  /* Texten går från kant till kant på mobil, så skuggan måste göra det också */
+  .scene__shade { --shade-w: 150%; }
   /* Toppjusterat på mobil: ringen hamnar på samma höjd på alla kategorisidor */
   .orbit--projects { padding-top: 92px; justify-content: flex-start; }
   .orbit__stage { --orb-shift: clamp(96px, 32vw, 220px); }
@@ -1639,8 +1776,7 @@ body[data-project="next"]      { background: #0a1424; --glow-a: rgba(120, 160, 2
   .attacklog__tool, .attacklog__meta { display: none !important; }
   .orbit__stage { height: 240px; --orb-size: clamp(120px, 36vw, 150px); }
   .orb--left .orb__label, .orb--right .orb__label { max-width: 106px; }
-  /* Långa namn i mittklotet bryts snyggt och stannar inne i sfären */
-  .orb--center .orb__label { font-size: .8125rem; max-width: calc(var(--orb-size) - 30px); text-wrap: balance; transform: translate(-50%, 8px); }
+  .orb--center .orb__label { max-width: 190px; }
   /* Tätare på smala skärmar, så knapparna syns utan att man scrollar */
   .orbit--projects { padding-top: 78px; }
   .orbit--projects .orbit__back { margin-bottom: 6px; }
@@ -1649,7 +1785,7 @@ body[data-project="next"]      { background: #0a1424; --glow-a: rgba(120, 160, 2
   .orbit__desc { font-size: .9375rem; }
   .orbit__actions .btn { padding: 10px 18px; }
   /* Pilarna under mittklotet, så de inte täcker sidokloten på smala skärmar */
-  .orbit__stage { margin-bottom: 60px; }
+  .orbit__stage { margin-bottom: 62px; }
   .orbit__arrow { top: auto; bottom: -58px; transform: none; }
   .orbit__arrow:active { transform: scale(.94); }
   .orbit__arrow--prev { left: calc(50% - 56px); }
@@ -1664,4 +1800,5 @@ body[data-project="next"]      { background: #0a1424; --glow-a: rgba(120, 160, 2
   .orbit--projects .orbit__sub { margin-top: 10px; }
   .orbit--projects .orbit__stage { height: clamp(190px, 28vh, 260px); margin-top: 8px; --orb-size: clamp(110px, 21vmin, 180px); }
   .orbit--projects .orbit__panel { gap: 10px; }
+  .orbit__info { margin-top: 18px; }
 }

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STANEK · Online store for a streetwear brand | Nataniel Ataseven</title>
+  <meta name="description" content="How I designed the online store for STANEK, a Swedish streetwear brand, first as a prototype and then as a custom Shopify theme that has been live since June 2026.">
+  <meta name="theme-color" content="#0e0d0b">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/favicon-512.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="STANEK · Online store for a streetwear brand">
+  <meta property="og:description" content="From a hand-written prototype to a custom Shopify theme for a Swedish streetwear brand.">
+  <meta property="og:url" content="https://natanielataseven.github.io/case-stanek.html">
+  <meta property="og:image" content="https://natanielataseven.github.io/assets/og-image-v2.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://natanielataseven.github.io/case-stanek.html">
+  <link rel="preload" href="assets/fonts/space-grotesk-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css?v=26">
+  <link rel="stylesheet" href="css/site-case.css?v=1">
+
+  <!-- STANEK-tema: butikens nästan svarta sidor och vita ordmärke -->
+  <style>
+    body.project-stanek {
+      --bg-0: #0e0d0b;
+      --bg-1: #151412;
+      --bg-2: #1c1a18;
+      --text-1: #f4f2ec;
+      --text-2: #b5b1a7;
+      --accent: #ece7dc;
+      --accent-hover: #ffffff;
+      --accent-soft: rgba(236, 231, 220, .06);
+      --on-accent: #14120f;
+      background: var(--bg-0);
+    }
+  </style>
+</head>
+<body class="project-stanek">
+
+  <nav class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">Nataniel Ataseven</a>
+      <div class="nav__links">
+        <a href="research.html" class="nav__link">Research</a>
+        <a href="apps.html" class="nav__link">Apps</a>
+        <a href="websites.html" class="nav__link" aria-current="true">Websites</a>
+        <a href="index.html#about" class="nav__link">About</a>
+        <a href="index.html#contact" class="nav__link">Contact</a>
+        <a href="cv.html" class="nav__cv">View CV</a>
+      </div>
+      <button class="nav__hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="research.html">Research</a>
+    <a href="apps.html">Apps</a>
+    <a href="websites.html" aria-current="true">Websites</a>
+    <a href="index.html#about">About</a>
+    <a href="index.html#contact">Contact</a>
+    <a href="cv.html">View CV</a>
+  </div>
+
+  <header class="site-hero">
+    <div class="container">
+      <a href="websites.html#stanek" class="case-hero__back">← Back to Websites</a>
+      <div class="site-hero__row">
+        <div>
+          <h1>STANEK</h1>
+          <p class="site-hero__tag">An online store for a Swedish streetwear brand, drawn from scratch and built as its own Shopify theme.</p>
+        </div>
+        <div class="site-hero__actions">
+          <a href="https://stanekf.com/" class="btn btn--primary" target="_blank" rel="noopener">Visit stanekf.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="browser">
+          <div class="browser__bar" aria-hidden="true">stanekf.com</div>
+          <img src="assets/images/stanek/shot-home-1000.webp" srcset="assets/images/stanek/shot-home-1000.webp 1000w, assets/images/stanek/shot-home.webp 2000w" sizes="(min-width: 1140px) 1090px, calc(100vw - 50px)" alt="STANEK start page: the white wordmark over a dark film still with two men in checked flannel shirts" width="2000" height="1250" fetchpriority="high">
+        </div>
+        <div class="phone">
+          <img src="assets/images/stanek/phone-home.webp" alt="The same start page on a phone" width="600" height="1298">
+        </div>
+      </div>
+
+      <dl class="site-facts">
+        <div><dt>Client</dt><dd>STANEK, premium streetwear</dd></div>
+        <div><dt>My part</dt><dd>Design and theme development</dd></div>
+        <div><dt>Built with</dt><dd>Shopify, Liquid, CSS, JavaScript</dd></div>
+        <div><dt>Live since</dt><dd>June 2026</dd></div>
+      </dl>
+    </div>
+  </header>
+
+  <main class="case-body site-body">
+    <div class="container">
+
+      <section class="case-step">
+        <span class="case-step__num">What it is</span>
+        <h2>From a prototype to a working store</h2>
+        <p>STANEK is a Swedish streetwear brand that sells flannel shirts and jewellery. I first built the whole site by hand as a prototype in plain HTML, CSS and JavaScript. The brand adopted the design, and I rebuilt it as a custom Shopify theme. That theme has been running stanekf.com since June 2026.</p>
+      </section>
+
+      <section class="case-step">
+        <span class="case-step__num">The design</span>
+        <h2>Dark pages that leave the colour to the clothes</h2>
+        <p>The store opens on a campaign film with the wordmark across it. After that the pages stay almost black, and the fabric and the metal bring the colour. Each product gets a large picture, a name and a price, and the buttons keep quiet until you need them.</p>
+        <figure class="shot">
+          <div class="browser">
+            <div class="browser__bar" aria-hidden="true">stanekf.com</div>
+            <img src="assets/images/stanek/shot-products-1000.webp" srcset="assets/images/stanek/shot-products-1000.webp 1000w, assets/images/stanek/shot-products.webp 2000w" sizes="(min-width: 1180px) 1030px, calc(100vw - 50px)" alt="Two flannel shirts side by side in the store, ONYX ECLAT in black and UMBER EMERALD in brown" loading="lazy" width="2000" height="1250">
+          </div>
+        </figure>
+      </section>
+
+      <section class="case-step">
+        <span class="case-step__num">The build</span>
+        <h2>Quick to start on a phone</h2>
+        <p>Most of the weight sits in the opening film and the product photos, so in December 2026 I went through the theme and changed when each of them loads. In a simulated mobile test the film now starts after 1.1 seconds, where it used to take more than three. The catalogue downloads 369 kB of pictures on a phone instead of 701.</p>
+        <p>The theme also describes every product as structured data, which lets search engines read what is for sale without guessing.</p>
+        <figure class="shot">
+          <div class="phones">
+            <div class="phone"><img src="assets/images/stanek/phone-home.webp" alt="STANEK start page on a phone" loading="lazy" width="600" height="1298"></div>
+            <div class="phone"><img src="assets/images/stanek/phone-products.webp" alt="Flannel shirts in the store on a phone" loading="lazy" width="600" height="1298"></div>
+          </div>
+        </figure>
+      </section>
+
+      <section class="case-step">
+        <span class="case-step__num">New collections</span>
+        <h2>Room for more than shirts</h2>
+        <p>The jewellery came later and got its own section in the same theme. Rings and necklaces use the same large pictures as the shirts, so the store still looks like one brand.</p>
+        <figure class="shot">
+          <div class="browser">
+            <div class="browser__bar" aria-hidden="true">stanekf.com</div>
+            <img src="assets/images/stanek/shot-jewellery-1000.webp" srcset="assets/images/stanek/shot-jewellery-1000.webp 1000w, assets/images/stanek/shot-jewellery.webp 2000w" sizes="(min-width: 1180px) 1030px, calc(100vw - 50px)" alt="The jewellery section with a baguette ring and a flower necklace on light backgrounds" loading="lazy" width="2000" height="1250">
+          </div>
+        </figure>
+      </section>
+
+      <div class="case-insight">
+        <strong>The result:</strong> a store the brand can run in Shopify, where products, prices and pictures are easy to change and the design holds together anyway.
+      </div>
+
+      <div class="case-cta">
+        <a href="index.html#contact" class="btn btn--primary">Start a project →</a>
+        <a href="case-peterbaho.html" class="btn btn--ghost">Next: Peter Baho →</a>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© 2026 Nataniel Ataseven</p>
+      <p><a href="index.html" style="color:inherit">← Back to portfolio</a></p>
+    </div>
+  </footer>
+
+  <script src="js/main.js?v=21"></script>
+  <script src="js/analytics.js?v=2"></script>
+</body>
+</html>

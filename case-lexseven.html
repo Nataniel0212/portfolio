@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LexSeven · Website for a law firm | Nataniel Ataseven</title>
+  <meta name="description" content="How I designed and built the website of Advokatfirman LexSeven in Södertälje: four proposals, one calm black-and-white design and a fast static site.">
+  <meta name="theme-color" content="#eff0f3">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/favicon-512.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="LexSeven · Website for a law firm">
+  <meta property="og:description" content="A calm, black-and-white website for a law firm in Södertälje, built to be quick and easy to find your way in.">
+  <meta property="og:url" content="https://natanielataseven.github.io/case-lexseven.html">
+  <meta property="og:image" content="https://natanielataseven.github.io/assets/og-image-v2.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://natanielataseven.github.io/case-lexseven.html">
+  <link rel="preload" href="assets/fonts/space-grotesk-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css?v=26">
+  <link rel="stylesheet" href="css/site-case.css?v=1">
+
+  <!-- LexSeven-tema: byråns ljusgrå sidor, nästan svarta text och marinblå knapp -->
+  <style>
+    body.project-lexseven {
+      --bg-0: #eff0f3;
+      --bg-1: #e6e8ec;
+      --bg-2: #ffffff;
+      --text-1: #15171c;
+      --text-2: #474b55;
+      --text-3: #5f6470;
+      --accent: #001a57;
+      --accent-hover: #0b2e80;
+      --accent-soft: rgba(0, 26, 87, .06);
+      --on-accent: #ffffff;
+      background: var(--bg-0);
+    }
+  </style>
+</head>
+<body class="project-lexseven site-light">
+
+  <nav class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">Nataniel Ataseven</a>
+      <div class="nav__links">
+        <a href="research.html" class="nav__link">Research</a>
+        <a href="apps.html" class="nav__link">Apps</a>
+        <a href="websites.html" class="nav__link" aria-current="true">Websites</a>
+        <a href="index.html#about" class="nav__link">About</a>
+        <a href="index.html#contact" class="nav__link">Contact</a>
+        <a href="cv.html" class="nav__cv">View CV</a>
+      </div>
+      <button class="nav__hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="research.html">Research</a>
+    <a href="apps.html">Apps</a>
+    <a href="websites.html" aria-current="true">Websites</a>
+    <a href="index.html#about">About</a>
+    <a href="index.html#contact">Contact</a>
+    <a href="cv.html">View CV</a>
+  </div>
+
+  <header class="site-hero">
+    <div class="container">
+      <a href="websites.html#lexseven" class="case-hero__back">← Back to Websites</a>
+      <div class="site-hero__row">
+        <div>
+          <h1>LexSeven</h1>
+          <p class="site-hero__tag">A calm, black-and-white website for a law firm in Södertälje, where clients find the right lawyer in a few clicks.</p>
+        </div>
+        <div class="site-hero__actions">
+          <a href="https://www.lexseven.se/" class="btn btn--primary" target="_blank" rel="noopener">Visit lexseven.se <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="browser">
+          <div class="browser__bar" aria-hidden="true">lexseven.se</div>
+          <img src="assets/images/lexseven/shot-home-1000.webp" srcset="assets/images/lexseven/shot-home-1000.webp 1000w, assets/images/lexseven/shot-home.webp 2000w" sizes="(min-width: 1140px) 1090px, calc(100vw - 50px)" alt="LexSeven start page: the firm’s logo and headline over a black-and-white photo of Riddarholmen in Stockholm" width="2000" height="1250" fetchpriority="high">
+        </div>
+        <div class="phone">
+          <img src="assets/images/lexseven/phone-home.webp" alt="The same start page on a phone" width="600" height="1298">
+        </div>
+      </div>
+
+      <dl class="site-facts">
+        <div><dt>Client</dt><dd>Advokatfirman LexSeven</dd></div>
+        <div><dt>My part</dt><dd>Design, code, launch and SEO</dd></div>
+        <div><dt>Built with</dt><dd>Astro, Tailwind CSS, PHP</dd></div>
+        <div><dt>Live since</dt><dd>December 2026</dd></div>
+      </dl>
+    </div>
+  </header>
+
+  <main class="case-body site-body">
+    <div class="container">
+
+      <section class="case-step">
+        <span class="case-step__num">What it is</span>
+        <h2>One of four proposals</h2>
+        <p>The firm’s old site ran on WordPress with a page builder. I drew four different proposals for a new one. The firm chose the monochrome design, and we worked through it together in several rounds before it went live on 8 December 2026.</p>
+      </section>
+
+      <section class="case-step">
+        <span class="case-step__num">The design</span>
+        <h2>Three ways in</h2>
+        <p>Someone looking for a lawyer is often worried and short of time. The start page therefore offers three choices: the people, the practice areas and the contact details. The number to the on-call line follows along in the header.</p>
+        <p>Each practice area has a photograph and a sentence in plain Swedish, and opens to the full text for those who want to read more.</p>
+        <figure class="shot">
+          <div class="browser">
+            <div class="browser__bar" aria-hidden="true">lexseven.se</div>
+            <img src="assets/images/lexseven/shot-areas-1000.webp" srcset="assets/images/lexseven/shot-areas-1000.webp 1000w, assets/images/lexseven/shot-areas.webp 2000w" sizes="(min-width: 1180px) 1030px, calc(100vw - 50px)" alt="The practice areas, with criminal law and family law as two large black-and-white photographs" loading="lazy" width="2000" height="1250">
+          </div>
+        </figure>
+      </section>
+
+      <section class="case-step">
+        <span class="case-step__num">The build</span>
+        <h2>Plain files on the hosting they already had</h2>
+        <p>The site is built with Astro and delivered as finished pages, so there is no database and no plugin to keep updated. It runs on the hosting the firm already paid for. Every address from the old site leads to the right new page, which keeps old links and search results working.</p>
+        <p>The contact form stops spam without asking anyone to solve a puzzle, and there are no cookies or trackers. Automated tests check the form, the redirects and the search engine data.</p>
+        <figure class="shot">
+          <div class="phones">
+            <div class="phone"><img src="assets/images/lexseven/phone-home.webp" alt="LexSeven start page on a phone" loading="lazy" width="600" height="1298"></div>
+            <div class="phone"><img src="assets/images/lexseven/phone-areas.webp" alt="The practice areas on a phone" loading="lazy" width="600" height="1298"></div>
+          </div>
+          <figcaption>Photo in the header: Dick Rochester, <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a>, via Wikimedia Commons, cropped and toned.</figcaption>
+        </figure>
+      </section>
+
+      <div class="case-insight">
+        <strong>The result:</strong> a site that loads quickly, says what the firm does in plain words and puts the phone number where a worried client looks for it.
+      </div>
+
+      <div class="case-cta">
+        <a href="index.html#contact" class="btn btn--primary">Start a project →</a>
+        <a href="case-dio.html" class="btn btn--ghost">Next: DIO Södermalm →</a>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© 2026 Nataniel Ataseven</p>
+      <p><a href="index.html" style="color:inherit">← Back to portfolio</a></p>
+    </div>
+  </footer>
+
+  <script src="js/main.js?v=21"></script>
+  <script src="js/analytics.js?v=2"></script>
+</body>
+</html>

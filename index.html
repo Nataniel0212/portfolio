@@ -63,8 +63,8 @@
 
   <link rel="preload" href="assets/fonts/space-grotesk-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/styles.css?v=25">
-  <link rel="stylesheet" href="css/research.css?v=3">
+  <link rel="stylesheet" href="css/styles.css?v=26">
+  <link rel="stylesheet" href="css/research.css?v=4">
   <!-- Ridån visas en gång per besök: dölj den före första renderingen om den redan visats -->
   <script>try { if (sessionStorage.getItem('na-intro') === '1') document.documentElement.classList.add('intro-seen'); } catch (e) {}</script>
 </head>
@@ -159,6 +159,75 @@
 
   </header>
 
+  <!-- Utvalda projekt: det bästa direkt under karusellen -->
+  <section class="picks" id="work">
+    <div class="container">
+      <div class="section__head picks__head">
+        <span class="eyebrow">Selected work</span>
+        <h2 class="section__title">Three projects to start with.</h2>
+      </div>
+
+      <article class="pick reveal">
+        <div class="pick__figure" data-loop-box>
+          <a class="pick__media" href="case-turncoat.html" tabindex="-1" aria-hidden="true">
+            <video src="assets/video/turncoat-loop.mp4" poster="assets/images/turncoat/turncoat-loop-poster.webp" data-loop="Turncoat clip" muted loop playsinline preload="none" width="1280" height="720"></video>
+          </a>
+        </div>
+        <div class="pick__text">
+          <span class="eyebrow">Research · 2026</span>
+          <h3 class="pick__title">Turncoat</h3>
+          <p class="pick__num">43 → 0</p>
+          <p class="pick__label">hijacks in 70 banking tests, without and with a gate in front of the agent</p>
+          <p class="pick__desc">An open-source tool that attacks AI agents with instructions hidden in the text they read, then checks in code whether the money actually moved.</p>
+          <a href="case-turncoat.html" class="btn btn--ghost">Read about Turncoat →</a>
+        </div>
+      </article>
+
+      <article class="pick reveal">
+        <div class="pick__figure">
+          <a class="pick__media pick__media--paper" href="case-thesis.html" tabindex="-1" aria-hidden="true">
+            <img src="assets/images/research/thesis-method.jpg" alt="" loading="lazy" width="893" height="1263">
+            <img src="assets/images/research/thesis-cover.jpg" alt="" loading="lazy" width="893" height="1263">
+          </a>
+        </div>
+        <div class="pick__text">
+          <span class="eyebrow">Published thesis · 2026</span>
+          <h3 class="pick__title">Risk analysis of a city's invoices</h3>
+          <p class="pick__num">5.4M</p>
+          <p class="pick__label">payments by the City of Gothenburg, screened for patterns that need a closer look</p>
+          <p class="pick__desc">Selected cases were then checked in public records. One held 13 documented control deficiencies, although the statistical model had scored it low.</p>
+          <a href="case-thesis.html" class="btn btn--ghost">Read about the thesis →</a>
+        </div>
+      </article>
+
+      <article class="pick reveal">
+        <div class="pick__figure" data-loop-box>
+          <a class="pick__media" href="case-privera.html" tabindex="-1" aria-hidden="true">
+            <video src="assets/video/privera-demo.mp4?v=2" poster="assets/images/privera/privera-demo-poster.jpg" data-loop="Privera clip" muted loop playsinline preload="none" width="1280" height="720"></video>
+          </a>
+        </div>
+        <div class="pick__text">
+          <span class="eyebrow">App · 2026</span>
+          <h3 class="pick__title">Privera</h3>
+          <p class="pick__num">3,000+</p>
+          <p class="pick__label">automated tests behind version 1.0, released in November 2026</p>
+          <p class="pick__desc">A desktop app that finds and masks personal data in legal documents. It runs on the user's own computer, so no document is uploaded.</p>
+          <a href="case-privera.html" class="btn btn--ghost">Read about Privera →</a>
+        </div>
+      </article>
+
+      <div class="picks__sites reveal">
+        <div>
+          <h3>Looking for a website?</h3>
+          <p>I also design and build sites for small businesses. A law firm, a photographer, a clothing brand and a restaurant already have theirs.</p>
+        </div>
+        <div class="picks__actions">
+          <a href="websites.html" class="btn btn--primary">See the websites →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- About -->
   <section class="section section--alt" id="about">
     <div class="container">
@@ -172,7 +241,7 @@
         </div>
         <div class="about__text reveal">
           <p>I study <strong>Industrial Engineering &amp; Management</strong> at Mid Sweden University, and I like problems where the data is messy, the stakes are real, and nobody has looked closely enough. My published bachelor's thesis combines analysis of 5.4 million municipal transactions with public records to investigate control deficiencies.</p>
-          <p>I work across the stack: <strong>Python for data and ML</strong> (Pandas, PyTorch, OpenCV), <strong>TypeScript/React for interfaces</strong>, and enough infrastructure to ship real desktop products with installers, audit logs and 179 automated tests.</p>
+          <p>I work across the stack: <strong>Python for data and ML</strong> (Pandas, PyTorch, OpenCV), <strong>TypeScript/React for interfaces</strong>, and enough infrastructure to ship real desktop products with installers, audit logs and thousands of automated tests.</p>
           <div class="about__facts">
             <div class="fact"><span class="fact__label">Education</span><span class="fact__value">MSc in Engineering, Industrial Engineering &amp; Management (2022–2028)</span></div>
             <div class="fact"><span class="fact__label">Focus</span><span class="fact__value">Data science · Full-stack</span></div>
@@ -190,7 +259,7 @@
         <div class="about-team__text">
           <span class="eyebrow">How I work</span>
           <h3>Better in a team.</h3>
-          <p>Privera is built together with a small team and real pilot customers who tell us exactly what a law firm needs. I like working that way: someone challenges the idea at the whiteboard, someone else catches the bug you missed, and the product ends up better than anything one person ships alone.</p>
+          <p>Privera is built by a small team, and version 1.0 was released in November 2026. I like working that way: someone challenges the idea at the whiteboard, someone else catches the bug you missed, and the product ends up better than anything one person ships alone.</p>
         </div>
       </div>
     </div>
@@ -231,7 +300,7 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=20"></script>
+  <script src="js/main.js?v=21"></script>
   <script src="js/analytics.js?v=2"></script>
 </body>
 </html>

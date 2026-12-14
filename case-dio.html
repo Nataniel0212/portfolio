@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DIO Södermalm · Launch page for a restaurant | Nataniel Ataseven</title>
+  <meta name="description" content="How I built the launch page for DIO Södermalm, a new Italian kitchen and bar in Stockholm, with its own mailing list and a simple admin view for the owner.">
+  <meta name="theme-color" content="#000e02">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/favicon-512.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="DIO Södermalm · Launch page for a restaurant">
+  <meta property="og:description" content="A launch page with its own mailing list for a new Italian kitchen and bar in Stockholm.">
+  <meta property="og:url" content="https://natanielataseven.github.io/case-dio.html">
+  <meta property="og:image" content="https://natanielataseven.github.io/assets/og-image-v2.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://natanielataseven.github.io/case-dio.html">
+  <link rel="preload" href="assets/fonts/space-grotesk-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css?v=26">
+  <link rel="stylesheet" href="css/site-case.css?v=1">
+
+  <!-- DIO-tema: restaurangens mörkgröna botten och creamvita linjer -->
+  <style>
+    body.project-dio {
+      --bg-0: #000e02;
+      --bg-1: #04160a;
+      --bg-2: #071b0c;
+      --text-1: #efede3;
+      --text-2: #b3b8aa;
+      --text-3: #8e9486;
+      --accent: #efede3;
+      --accent-hover: #ffffff;
+      --accent-soft: rgba(239, 237, 227, .06);
+      --on-accent: #000e02;
+      background: var(--bg-0);
+    }
+  </style>
+</head>
+<body class="project-dio">
+
+  <nav class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">Nataniel Ataseven</a>
+      <div class="nav__links">
+        <a href="research.html" class="nav__link">Research</a>
+        <a href="apps.html" class="nav__link">Apps</a>
+        <a href="websites.html" class="nav__link" aria-current="true">Websites</a>
+        <a href="index.html#about" class="nav__link">About</a>
+        <a href="index.html#contact" class="nav__link">Contact</a>
+        <a href="cv.html" class="nav__cv">View CV</a>
+      </div>
+      <button class="nav__hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="research.html">Research</a>
+    <a href="apps.html">Apps</a>
+    <a href="websites.html" aria-current="true">Websites</a>
+    <a href="index.html#about">About</a>
+    <a href="index.html#contact">Contact</a>
+    <a href="cv.html">View CV</a>
+  </div>
+
+  <header class="site-hero">
+    <div class="container">
+      <a href="websites.html#dio" class="case-hero__back">← Back to Websites</a>
+      <div class="site-hero__row">
+        <div>
+          <h1>DIO Södermalm</h1>
+          <p class="site-hero__tag">A launch page for a new Italian kitchen and bar at Medborgarplatsen, with its own mailing list for opening day.</p>
+        </div>
+        <div class="site-hero__actions">
+          <a href="https://diosodermalm.se/" class="btn btn--primary" target="_blank" rel="noopener">Visit diosodermalm.se <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="browser">
+          <div class="browser__bar" aria-hidden="true">diosodermalm.se</div>
+          <img src="assets/images/dio/shot-home-1000.webp" srcset="assets/images/dio/shot-home-1000.webp 1000w, assets/images/dio/shot-home.webp 2000w" sizes="(min-width: 1140px) 1090px, calc(100vw - 50px)" alt="DIO Södermalm start page: the thin cream logo on dark green, with the words Öppnar snart, opening soon" width="2000" height="1250" fetchpriority="high">
+        </div>
+        <div class="phone">
+          <img src="assets/images/dio/phone-home.webp" alt="The same start page on a phone" width="600" height="1298">
+        </div>
+      </div>
+
+      <dl class="site-facts">
+        <div><dt>Client</dt><dd>DIO Södermalm, restaurant and bar</dd></div>
+        <div><dt>My part</dt><dd>Design, code, mailing list and launch</dd></div>
+        <div><dt>Built with</dt><dd>HTML, CSS, JavaScript, Cloudflare</dd></div>
+        <div><dt>Live since</dt><dd>September 2026</dd></div>
+      </dl>
+    </div>
+  </header>
+
+  <main class="case-body site-body">
+    <div class="container">
+
+      <section class="case-step">
+        <span class="case-step__num">What it is</span>
+        <h2>Something to show before the doors open</h2>
+        <p>DIO Södermalm is a new Italian kitchen and bar at Medborgarplatsen in Stockholm. Before opening it needed an address to point people to, and a way to reach them again when the first table is set. The launch page does both.</p>
+      </section>
+
+      <section class="case-step">
+        <span class="case-step__num">The design</span>
+        <h2>One question</h2>
+        <p>The page uses the restaurant’s dark green, its thin drawn logo and very little else. Visitors are asked for their email address and promised a single message, the one that says the restaurant is open.</p>
+        <figure class="shot">
+          <div class="browser">
+            <div class="browser__bar" aria-hidden="true">diosodermalm.se</div>
+            <img src="assets/images/dio/shot-signup-1000.webp" srcset="assets/images/dio/shot-signup-1000.webp 1000w, assets/images/dio/shot-signup.webp 2000w" sizes="(min-width: 1180px) 1030px, calc(100vw - 50px)" alt="The sign-up section, where visitors leave their email address to hear about the opening" loading="lazy" width="2000" height="1250">
+          </div>
+        </figure>
+      </section>
+
+      <section class="case-step">
+        <span class="case-step__num">The build</span>
+        <h2>A mailing list without a newsletter service</h2>
+        <p>The page is written by hand in HTML, CSS and JavaScript. Behind the form there are a few small functions and a database on Cloudflare, so the list belongs to the restaurant and not to a newsletter company.</p>
+        <p>The owner signs in to see how many people have signed up, download the list and send the opening message. It goes out in small batches, and every message has a link to unsubscribe.</p>
+        <figure class="shot">
+          <div class="phones">
+            <div class="phone"><img src="assets/images/dio/phone-home.webp" alt="DIO start page on a phone" loading="lazy" width="600" height="1298"></div>
+            <div class="phone"><img src="assets/images/dio/phone-signup.webp" alt="The sign-up form on a phone" loading="lazy" width="600" height="1298"></div>
+          </div>
+        </figure>
+      </section>
+
+      <div class="case-insight">
+        <strong>The result:</strong> guests have been able to sign up since September, and on opening day the owner can reach all of them from one page.
+      </div>
+
+      <div class="case-cta">
+        <a href="index.html#contact" class="btn btn--primary">Start a project →</a>
+        <a href="case-thesis.html" class="btn btn--ghost">Next: Bachelor’s thesis →</a>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© 2026 Nataniel Ataseven</p>
+      <p><a href="index.html" style="color:inherit">← Back to portfolio</a></p>
+    </div>
+  </footer>
+
+  <script src="js/main.js?v=21"></script>
+  <script src="js/analytics.js?v=2"></script>
+</body>
+</html>

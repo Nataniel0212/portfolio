@@ -19,7 +19,7 @@
   <link rel="canonical" href="https://natanielataseven.github.io/case-privera.html">
   <link rel="preload" href="assets/fonts/space-grotesk-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/styles.css?v=25">
+  <link rel="stylesheet" href="css/styles.css?v=26">
 
   <!-- Privera-tema: sidan speglar produktens eget varumärke (marinblå + blått) -->
   <style>
@@ -85,14 +85,6 @@
       .project-hero__inner { grid-template-columns: 1fr; gap: 36px; }
     }
 
-    .ad-showcase {
-      width: 100%;
-      height: auto;
-      display: block;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-1);
-      margin-top: 24px;
-    }
     .project-hero__brand {
       font-family: var(--font-display);
       font-size: clamp(3rem, 8vw, 5.5rem);
@@ -208,7 +200,7 @@
         <span class="case-step__num">What it is</span>
         <h2>Redaction without the busywork</h2>
         <p>Anonymizing a legal document by hand means reading every line, hunting for names, personal numbers and addresses, and hoping you did not miss one. Privera does that work for you. Open a file, and it finds the sensitive information automatically: names, personnummer, addresses, phone numbers, emails, bank details.</p>
-        <p>You stay in control. Every detection is shown for review before anything is masked, and the finished document is exported with the sensitive pixels actually removed, not just covered up. <strong>Nothing is uploaded anywhere.</strong> The entire process runs on your own machine.</p>
+        <p>You stay in control. Every detection is shown for review before anything is masked, and the finished document is exported with the information you selected removed from the file, not just covered up. <strong>Nothing is uploaded anywhere.</strong> The entire process runs on your own machine.</p>
       </section>
 
       <section class="case-step">
@@ -225,10 +217,9 @@
           </div>
           <div class="who">
             <h3>Anyone under GDPR</h3>
-            <p>Large document volumes take hours to handle manually. Privera batch-processes up to 100 files at a time, locally.</p>
+            <p>Handle requests for personal data without reading every page by hand first, and keep the originals on your own computer.</p>
           </div>
         </div>
-        <img class="ad-showcase" src="assets/images/privera/ad-batch.webp" alt="From Privera's launch campaign: large document volumes take hours to handle manually. Privera batch-processes up to 100 files at a time, entirely locally." loading="lazy" width="1318" height="1254">
       </section>
 
       <section class="case-step" id="demo">
@@ -251,15 +242,15 @@
         <h2>Three engines, one clean result</h2>
         <p><strong>Detect.</strong> Three engines read the document together. Regex with Luhn checksum validation catches structured identifiers like personnummer and IBAN. Dedicated patterns catch phone numbers and emails. KB-BERT, a Swedish language model from the National Library, finds names, organisations and places. Scanned documents fall back to Tesseract OCR automatically.</p>
         <p><strong>Propagate.</strong> When a name is found once, it is masked everywhere, including a signature on the last page that the model only tagged on page one. Addresses grow to cover house numbers and postcodes, even when they wrap across a line break.</p>
-        <p><strong>Redact, for real.</strong> Most tools draw a black box over the text. Privera removes the underlying pixels, so the content cannot be recovered by copy-paste or forensic tools.</p>
-        <p><strong>Prove it.</strong> Every run writes an audit file with SHA-256 hashes of input and output, a tamper-evident log for GDPR compliance. The whole pipeline is covered by 179 automated tests.</p>
+        <p><strong>Redact, for real.</strong> A black box drawn on top of the text leaves the text in the file. Privera removes the selected text from the file itself and rewrites the masked pixels in images, so there is nothing left under the box to copy out.</p>
+        <p><strong>Prove it.</strong> Every run writes an audit file with SHA-256 hashes of input and output, a tamper-evident log for GDPR compliance. Version 1.0 was released in November 2026, with more than 3,000 automated tests behind it.</p>
         <div class="case-tech">
-          <span class="tech">Electron</span><span class="tech">React</span><span class="tech">Python</span><span class="tech">KB-BERT</span><span class="tech">PyMuPDF</span><span class="tech">Tesseract OCR</span><span class="tech">SHA-256</span>
+          <span class="tech">Electron</span><span class="tech">React</span><span class="tech">Python</span><span class="tech">KB-BERT</span><span class="tech">PDFium</span><span class="tech">Tesseract OCR</span><span class="tech">SHA-256</span>
         </div>
       </section>
 
       <div class="case-insight">
-        <strong>Why local-first matters:</strong> competing tools upload documents to the cloud. Privera runs everything on the user's own machine. No account, no telemetry, nothing leaves the firm. For privileged legal material, that is the whole point.
+        <strong>Why local-first matters:</strong> online tools need the document uploaded first. Privera runs everything on the user's own machine. No account, no telemetry, and no document leaves the computer. For privileged legal material, that is the whole point.
       </div>
 
       <div class="case-cta">
@@ -277,7 +268,7 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=20"></script>
+  <script src="js/main.js?v=21"></script>
   <script src="js/analytics.js?v=2"></script>
 </body>
 </html>

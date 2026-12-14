@@ -1,0 +1,117 @@
+/* ============================================================
+   Projektsidor för webbplatserna (STANEK, Peter Baho, LexSeven, DIO)
+   Samma stomme på alla fyra: skärmbild i dator och mobil, fakta, text.
+   Färgerna sätts på varje sida så att den följer kundens egen sajt.
+   ============================================================ */
+
+/* Menyn har sidans egen färg */
+.nav { background: var(--bg-0); background: color-mix(in srgb, var(--bg-0) 88%, transparent); }
+
+/* Ljusa sidor: linjer, mobilmeny och kakruta följer med */
+body.site-light { --border-1: rgba(20, 20, 24, .12); --border-2: rgba(20, 20, 24, .28); }
+.site-light .nav__cv:hover { color: var(--accent); }
+.site-light .mobile-menu { background: var(--bg-0); }
+.site-light .cookie-banner { background: var(--bg-2); box-shadow: 0 10px 36px rgba(20, 20, 24, .16); }
+
+/* ============ Topp ============ */
+.site-hero { padding: 124px 0 0; }
+.site-hero .case-hero__back { margin-bottom: 28px; color: var(--text-2); }
+.site-hero__row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 48px; }
+.site-hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6vw, 4.25rem);
+  font-weight: 700;
+  letter-spacing: -.035em;
+  line-height: 1.04;
+  color: var(--text-1);
+}
+.site-hero__tag { font-size: clamp(1.0625rem, 1.5vw, 1.25rem); line-height: 1.5; max-width: 46ch; margin-top: 14px; text-wrap: balance; }
+.site-hero__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* Skärmbilden i en enkel ram, mobilen överlappar nederkanten */
+.stage { position: relative; margin-top: 44px; padding-bottom: 64px; }
+.browser {
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border-2);
+  background: var(--bg-2);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .28);
+}
+.browser__bar {
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .8125rem;
+  color: var(--text-2);
+  border-bottom: 1px solid var(--border-1);
+}
+.browser img, .phone img { display: block; width: 100%; height: auto; }
+.phone {
+  border-radius: 26px;
+  overflow: hidden;
+  border: 5px solid #3a3a3d;
+  background: #3a3a3d;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .42);
+}
+.phone img { border-radius: 21px; }
+.stage .phone { position: absolute; right: clamp(12px, 4vw, 56px); bottom: 0; width: clamp(92px, 19%, 216px); }
+.site-light .browser { box-shadow: 0 24px 64px rgba(20, 20, 24, .14); }
+.site-light .phone { border-color: #17171a; background: #17171a; box-shadow: 0 18px 44px rgba(20, 20, 24, .26); }
+
+/* ============ Fakta ============ */
+.site-facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px 32px;
+  margin-top: 56px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-2);
+}
+.site-facts dt { font-size: .8125rem; color: var(--text-2); margin-bottom: 4px; }
+.site-facts dd { font-size: .9375rem; line-height: 1.5; font-weight: 500; color: var(--text-1); }
+
+/* ============ Text och bilder ============ */
+.site-body { padding-top: 88px; }
+.site-body .case-step { margin-bottom: 80px; }
+.site-body .case-step h2 { font-size: clamp(1.5rem, 2.4vw, 1.875rem); font-weight: 700; line-height: 1.2; }
+.site-body .case-step > p { font-size: 1.0625rem; max-width: 64ch; margin-bottom: 18px; }
+.site-body .case-insight { color: var(--text-1); }
+.site-body .case-insight strong { color: var(--text-1); }
+
+/* Bilden går utanför textspalten när det finns plats */
+.shot { margin: 36px 0 0; }
+@media (min-width: 1180px) {
+  .shot { margin-left: -140px; margin-right: -140px; }
+}
+.shot .browser { box-shadow: none; }
+.case-step .shot img { margin: 0; border: 0; border-radius: 0; }
+.case-step .shot .phone img { border-radius: 21px; }
+.shot figcaption { font-size: .875rem; line-height: 1.5; color: var(--text-2); margin-top: 14px; max-width: 68ch; }
+.shot figcaption a { color: var(--text-1); text-underline-offset: .2em; }
+
+/* Två mobiler bredvid varandra på kundens färg */
+.phones {
+  display: flex;
+  justify-content: center;
+  gap: clamp(20px, 6vw, 72px);
+  padding: clamp(32px, 6vw, 72px) 20px;
+  border-radius: var(--radius);
+  background: var(--bg-2);
+  border: 1px solid var(--border-1);
+}
+.phones .phone { width: min(42%, 264px); box-shadow: 0 18px 44px rgba(0, 0, 0, .3); }
+.site-light .phones .phone { box-shadow: 0 18px 44px rgba(20, 20, 24, .2); }
+
+@media (max-width: 768px) {
+  .site-hero { padding-top: 104px; }
+  .stage { margin-top: 32px; padding-bottom: 72px; }
+  .browser__bar { height: 30px; font-size: .75rem; }
+  .stage .phone { width: 27%; border-width: 3px; border-radius: 16px; }
+  .stage .phone img { border-radius: 13px; }
+  .site-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 40px; }
+  .site-body { padding-top: 64px; }
+  .site-body .case-step { margin-bottom: 64px; }
+  .phones .phone { border-width: 3px; border-radius: 20px; }
+  .case-step .shot .phones .phone img { border-radius: 17px; }
+}

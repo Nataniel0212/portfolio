@@ -434,6 +434,38 @@
     window.addEventListener('pageshow', function (e) { if (e.persisted) playAutoVideos(); });
   }
 
+  /* ============ Filmslingor längre ner på sidan (video[data-loop]) ============ */
+  /* Hämtas och spelas först när de syns, pausas när de rullas bort och har en
+     pausknapp. Vid mindre rörelse händer ingenting: då står postern kvar. */
+  var ICON_PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>';
+  var ICON_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>';
+  if (!reducedMotion && 'IntersectionObserver' in window) {
+    document.querySelectorAll('video[data-loop]').forEach(function (v) {
+      var stopped = false;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'loop-toggle';
+      function label() {
+        btn.innerHTML = stopped ? ICON_PLAY : ICON_PAUSE;
+        btn.setAttribute('aria-label', (stopped ? 'Play the ' : 'Pause the ') + v.getAttribute('data-loop'));
+      }
+      function play() {
+        var pr = v.play();
+        if (pr && pr.catch) pr.catch(function () {});
+      }
+      btn.addEventListener('click', function () {
+        stopped = !stopped;
+        if (stopped) v.pause(); else play();
+        label();
+      });
+      label();
+      v.closest('[data-loop-box]').appendChild(btn);
+      new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting && !stopped) play(); else v.pause();
+      }, { threshold: 0.35 }).observe(v);
+    });
+  }
+
   /* ============ Nav: border när sidan scrollats ============ */
   var nav = document.getElementById('nav');
   if (nav) {

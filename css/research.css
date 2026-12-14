@@ -43,8 +43,8 @@ body.research-library {
   width: min(66vw, 860px);
   height: auto;
   top: -12%;
-  filter: brightness(.25) sepia(.28) saturate(.65) blur(1px);
-  opacity: .65;
+  filter: brightness(.62) sepia(.24) saturate(.8) blur(.6px);
+  opacity: .9;
   box-shadow: 0 30px 100px #000;
   animation: researchPageDrift 26s ease-in-out infinite alternate;
   animation-play-state: paused;
